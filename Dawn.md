@@ -9,7 +9,7 @@ Dawn uses very few of express's server side features - the server is mostly ther
 
 ## New Developer Setup
 
-Follow these instructions to set up Miracle on your development machine.
+Follow these instructions to set up Dawn on your development machine. Note that this **won't** set up Griff, but will enable you to develop on Dawn without interacting with Griff.
 
 Ensure that you have npm and [node](https://nodejs.org/download/) installed.
 

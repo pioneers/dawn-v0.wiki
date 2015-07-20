@@ -1,15 +1,29 @@
-# Deploying and Running on Frank the Robot
-## Connecting
-1. **Ethernet** - Gives Frank internet access
-    * Plug an ethernet cable from the wall into Frank. Frank will now be connected to the pioneers network.
-1. **Frank's Onboard Router**
-    * If you plug Frank's onboard router into the BeagleBone, a network called "IAmFrank" shows up.
-      Connect to it, then you can access Frank:
-        * Static IP: 192.168.0.1
-        * Username: ubuntu
-        * Password: temppwd
-    * So SSH would: `ssh ubuntu@192.168.0.1` and then type in the password. Frank can be slow to respond.
+# Frank Instructions
+## Table of Contents
+* [Connecting](#Connecting)
+* [Usage](#Usage)
+* [Currently Working and TODOs](#Currently)
+* [Uploading Dawn without Internet on Frank](#UploadingNoInternet)
 
+<a name="Connecting"/>
+## Connecting
+```
+WiFi SSID: IAmFrank
+Static IP: 192.168.0.1
+Username: ubuntu
+Password: temppwd
+```
+So SSH would: `ssh ubuntu@192.168.0.1` and then type in the password. Frank can be slow to respond.
+If you don't see the WiFi network, make sure Frank's onboard router is on.
+
+### Giving Frank Internet
+I have yet to successfully accomplish this. Possibilities include:
+* Connect to Frank WiFi network. Plug ethernet into your machine to have internet through the pioneers network. 
+  Forward internet to Frank.
+* Disconnect the onboard router from the Beaglebone, and connect Frank directly to ethernet (pioneers network).
+  Try to connect using the same details.
+
+<a name="Usage"/>
 ## Usage
 Assuming everything is installed:
 
@@ -20,6 +34,7 @@ Assuming everything is installed:
 
 **NOTE**: If when running the python file you get an "address already in use" error, run `ps` to find the PID of the python process responsible and `kill -9 <PID>`. Then try again.
 
+<a name="Currently"/>
 ## Currently Working:
 * Dawn/Dawn repo is on Frank, in ~/daemon
 * Running the server and drive.py both work.
@@ -30,8 +45,9 @@ Assuming everything is installed:
 * Uploading and executing student code on Frank
 * Getting and displaying sensor data
 
+<a name="UploadingNoInternet"/>
 ## Uploading Dawn without Internet on Frank
-The best way to update Dawn on Frank is to connect Frank to pioneers and then `git pull` the latest version. However, I have not been able to do that successfully. Instead, you can:
+The best way to update Dawn on Frank is to connect Frank to the internet and then `git pull` the latest version. However, this can be a difficult thing to do. Instead, you can:
 
 1. Run `npm install` in the app folder of Dawn to make sure all the required modules are installed, since `npm install` obviously won't work on Frank.
 1. Package the daemon folder by running `tar -cvzf daemon.tar.gz daemon` in the folder where Dawn is located. Then, use scp to move the daemon.tar.gz onto Frank.

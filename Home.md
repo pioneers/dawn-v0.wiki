@@ -1,6 +1,6 @@
 # Overview
 ## Architecture
-This control system is divided into two parts:
+Dawn is divided into two parts with their own subfolders:
 - [[Dawn App]] (formerly Daemon) is the actual web application that students use, with two components:
     - The **server**, which will be running on the robot. Developed with NodeJS.
     - The frontend **client** served by the server, which students will see in their web browser.

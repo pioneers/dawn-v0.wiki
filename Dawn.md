@@ -1,4 +1,4 @@
-Dawn App is a Node.js application written using Express (for the server) and React (for the client). 
+Dawn is a Node.js application written using Express (for the server) and React (for the client). 
 It is structured with the Flux architecture.
 
 We use very few of Express's server side features - the server is mostly there to render and serve the client and to act as a middleman for the client and the runtime.

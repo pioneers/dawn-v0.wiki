@@ -8,6 +8,7 @@ Note: The IP address of the server is `localhost:3000` in development and some s
     Endpoint: '/api/editor/upload'
     Method: POST
     Params: See file uploading via POST. Will need file and filename
+    Response: Status code
 
 ### Downloading
 
@@ -15,11 +16,12 @@ Note: The IP address of the server is `localhost:3000` in development and some s
     Endpoint: '/api/editor/download'
     Method: GET
     Params: filename
+    Response: file
 
 ### File list
 
     Endpoint: '/api/editor/list'
     Method: GET
     Params: none required
-    
+    Response: JSON object e.g. {filenames: [<list of filenames>]}
     

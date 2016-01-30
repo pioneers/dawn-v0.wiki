@@ -1,22 +1,10 @@
-## Table of Contents and TL; DR
-
-### dawn
-* .bablerc
-* bootstrapper.js
-* main.js
-* package.json
-* **js**
-  * index.js
-  * **actions**
-    * EditorActionCreators.js
-    * GamepadActionCreators.js
-    * RobotActions.js
+## [dawn](https://github.com/pioneers/daemon/wiki/dawn%5C)
+* [**js**](https://github.com/pioneers/daemon/wiki/dawn%5Cjs)
+  * [**actions**](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Cactions)
   * **components**
   * **constants**
   * **dispatcher**
   * **stores**
   * **utils**
 * **node_modules**
-* **static**
-
-_Last Updated:_ 01/29/2016
+* [**static**](https://github.com/pioneers/daemon/wiki/dawn%5Cstatic)

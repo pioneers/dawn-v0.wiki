@@ -1,5 +1,43 @@
+## [FinalCompPeripheralList.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/FinalCompPeripheralList.js)
+_Template to Test Connection and Get Peripheral Data_
+* _Related Files:_ `Dashboard.js`, `Peripheral.js`, `PeripheralList.js`, [`stores/RobotPeripheralStore.js`](https://github.com/pioneers/daemon/blob/develop/dawn/js/stores/RobotPeripheralStore.js)
+* ReactClass `FinalCompPeripheralList`
+  * `getInitialState()`
+    * Create an empty `peripherals` array
+  * `onChange()`
+    * Updates `peripherals` data and notifies any listeners
+  * `componentDidMount()`
+    * Runs after initialization to set a listener in `RobotPeripheralStore` and run `onChange()`
+  * `componentWillUnmount()`
+    * Runs before total shutdown; removes listener in `RobotPeripheralStore`
+  * `render()`
+    * DOM to specify how to organize peripherals with `PeripheralList`
+    * If there is no connection, just display a default error message
+* See [1-5](#docs)
+
+## [GamepadItem.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/GamepadItem.js)
+_Template to Display Individual Gamepads_
+* _Related Files:_ `Gamepads.js`, [`graphic/gamepad.png`](https://github.com/pioneers/daemon/blob/develop/dawn/static/graphics/gamepad.png)
+* ReactClass "GamepadItem" (`displayName`)
+  * Hash `propTypes` contains Object `gamepad` and Number `index`
+  * `roundedValues()`
+    * Specify significant digits for axis and button information
+  * `renderHeader()`
+    * Return DOM to number Gamepads
+  * `getInitialState()`
+    * Prevent modal window from appearing at initialization
+  * `closeModal()`
+    * Hide modal window
+  * `openModal()`
+    * Show modal window
+  * `render()`
+    * DOM to specify how to show individual gamepads
+    * If there are none, cut DOM short
+    * Otherwise, create a button on each to show a picture of a Gamepad, its current button information, and its current axis information after being run through `roundedValues()`
+* See [1-6](#docs)
+
 ## [Gamepads.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/Gamepads.js)
-_Template to Display All Gamepads_
+_Template to Display All Gamepads and Get Gamepad Data_
 * _Related Files:_ GamepadItem.js, [`stores/GamepadStore.js`](https://github.com/pioneers/daemon/blob/develop/dawn/js/stores/GamepadStore.js)
 * ReactClass "Gamepads" (`displayName`)
   * Hash `getInitialState`
@@ -51,3 +89,4 @@ _Template to List All Peripherals_
 3. [React Component API](https://facebook.github.io/react/docs/component-api.html)
 4. [React Component Specs and Lifecycle](https://facebook.github.io/react/docs/component-specs.html)
 5. [lodash Documentation](https://lodash.com/docs)
+6. [Numeral.js](http://numeraljs.com/)

@@ -1,7 +1,7 @@
-## EditorActionCreators.js
+## [EditorActionCreators.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/actions/EditorActionCreators.js)
 _Creating Editor Modification Functions_
-* _Related Files:_ `components/Editor.js` , `components/EditorToolbar.js`, `constants/Constants.js`, `dispatcher/AppDispatcher.js`
-* Variable `EditorActionCreators`
+* _Related Files:_ [`components/Editor.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Ccomponents#editorjs), [`components/EditorToolbar.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Ccomponents#editortoolbarjs), [`constants/Constants.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Cconstants#constantsjs), [`dispatcher/AppDispatcher.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Cdispatcher#appdispatcherjs)
+* Object `EditorActionCreators`
   * `readFilepath(filepath)`
     * Send filepath and file code to AppDispatcher with type `OPEN_FILE`
   * `openFile()`
@@ -19,10 +19,10 @@ _Creating Editor Modification Functions_
     * Send current code to AppDispatcher with type `UPDATE_EDITOR`
 * See [1-5](#docs)
 
-## GamepadActionCreators.js
+## [GamepadActionCreators.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/actions/GamepadActionCreators.js)
 _Creating Gamepad Communication Functions_
-* _Related Files:_ `constants/Constants.js`, `dispatcher/AppDispatcher.js`, `stores/GamepadStore.js`, `utils/Ansible.js`
-* Variable `_needToUpdate`
+* _Related Files:_ [`constants/Constants.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Cconstants#constantsjs), [`dispatcher/AppDispatcher.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Cdispatcher#appdispatcherjs), [`stores/GamepadStore.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Cstores#gamepadstorejs), [`utils/Ansible.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Cutils#ansiblejs)
+* Object `_needToUpdate`
   * Wrapper for `function(newGamepads)`
     * Checks if software timestamp doesn't match any gamepad timestamp
 * Variable `_formatGamepadsForJSON`
@@ -38,10 +38,10 @@ _Creating Gamepad Communication Functions_
     * Set new interval to call `_updateGamepadState`
 * See [4-5](#docs)
 
-## RobotActions.js
+## [RobotActions.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/actions/RobotActions.js)
 _Creating Functions to Deal with Motor/Peripheral Changes_
-* _Related Files: `components/Dashboard.js`, `components/Editor.js`, `constants/Constants.js`, `dispatcher/AppDispatcher.js`
-* Variable `RobotActions`
+* _Related Files: [`components/Dashboard.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Ccomponents#dashboardjs), [`components/Editor.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Ccomponents#editorjs), [`constants/Constants.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Cconstants#constantsjs), [`dispatcher/AppDispatcher.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Cdispatcher#appdispatcherjs)
+* Object `RobotActions`
   * `updateMotor(id, speed)`
     * Send id, value to AppDispatcher with type `UPDATE_MOTOR`
   * `updateMotor(id, value)`

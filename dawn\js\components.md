@@ -1,5 +1,58 @@
+## [Editor.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/Editor.js)
+_Display the Editor_
+* _Related Files:_ `ConsoleOutput.js`, `EditorClasses.js`, `EditorToolbar.js`
+* ReactClass
+  * `getInitialState()`
+    * Hash containing `showConsole`, `filepath`, `latestSaveCode`, `editorCode`, `editorTheme`
+  * `componentDidMount()`
+    * Keybinds are always listened for and override default `CTRL/`COMMAND-S` usage
+    * Open the last file if in memory
+    * Set listeners to call `updateEditorData()`
+  * `compnentWillUnmount()`
+    * Revert `CTRL/COMMAND-S` back to default usage
+    * Remove `updateEditorData()` listener
+  * `updateEditorData()`
+    * Use `EditorStore` functions to save newest information
+  * `openFile()`, `createNewFile()`, `deleteFile()`
+    * Warn user of changes before calling `EditorActionCreators` functions
+  * `saveFile()`, `editorUpdate(newVal)`, `clearConsole()`, `hasUnsavedChanges()`, `changeTheme(theme)` is self-explanatory
+  * `toggleConsole()`
+    * Hide/Show Console and then resize the Editor
+  * `startRobot()` and `stopRobot()`
+    * Send Ansible information to work with
+  * `generateButtons()`
+    * Return Objects of String `groundId` and Array `buttons` containing `EditorButton`
+  * `pathToName(filepath)`
+    * Gets relative filepath or default to '[ New File ]'
+  * `themes`
+    * Current listing of available brace editor themes
+  * `render()`
+    * Set `consoleHeight` and `editorHeight`
+    * Return DOM including `EditorToolbar`, `AceEditor`, and `ConsoleOutput`
+* See [1-5, 7-8](#docs)
+
+## [EditorClasses.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/EditorClasses.js)
+_Display Individual Buttons_
+* _Related Files:_ `Editor.js`
+* Class `EditorButton`
+  * `constructor(name, text, callback, glyph, disabled)`
+  * `render(key)`
+    * DOM to create tooltip, icon, and listeners for the button
+* See [1-4](#docs)
+
+## [EditorToolbar.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/EditorToolbar.js)
+_Display Button Toolbar and Theme Drop-down_
+* _Related Files:_ `Editor.js`, `EditorClasses.js`, [`actions/EditorActionCreators.js`](https://github.com/pioneers/daemon/blob/develop/dawn/js/actions/EditorActionCreators.js)
+* ReactClass
+  * Hash `propTypes` requires Array `buttons` and Bool `unsavedChanges`
+  * `renderToolbar()`
+    * DOM to specify how buttons should be organized in toolbar and display individual buttons by `EditorButton.render()`
+  * `render()`
+    * DOM to specify how to display a pulldown to choose Editor Theme and calls `renderToolbar()`
+* See [1-5](#docs)
+
 ## [FinalCompPeripheralList.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/FinalCompPeripheralList.js)
-_Template to Test Connection and Get Peripheral Data_
+_Test Connection and Get Peripheral Data for Display_
 * _Related Files:_ `Dashboard.js`, `Peripheral.js`, `PeripheralList.js`, [`stores/RobotPeripheralStore.js`](https://github.com/pioneers/daemon/blob/develop/dawn/js/stores/RobotPeripheralStore.js)
 * ReactClass `FinalCompPeripheralList`
   * `getInitialState()`
@@ -16,7 +69,7 @@ _Template to Test Connection and Get Peripheral Data_
 * See [1-5](#docs)
 
 ## [GamepadItem.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/GamepadItem.js)
-_Template to Display Individual Gamepads_
+_Display Individual Gamepad Information_
 * _Related Files:_ `Gamepads.js`, [`graphic/gamepad.png`](https://github.com/pioneers/daemon/blob/develop/dawn/static/graphics/gamepad.png)
 * ReactClass "GamepadItem" (`displayName`)
   * Hash `propTypes` contains Object `gamepad` and Number `index`
@@ -37,7 +90,7 @@ _Template to Display Individual Gamepads_
 * See [1-6](#docs)
 
 ## [Gamepads.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/Gamepads.js)
-_Template to Display All Gamepads and Get Gamepad Data_
+_Display All Gamepads and Get Gamepad Data_
 * _Related Files:_ GamepadItem.js, [`stores/GamepadStore.js`](https://github.com/pioneers/daemon/blob/develop/dawn/js/stores/GamepadStore.js)
 * ReactClass "Gamepads" (`displayName`)
   * Hash `getInitialState`
@@ -56,16 +109,15 @@ _Template to Display All Gamepads and Get Gamepad Data_
 
 ## [JoyrideSteps.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/JoyrideSteps.js)
 _Joyride Step Text_
-* _Related Files:_ App.js
+* _Related Files:_ `App.js`
 * Array of Hashes consisting of `title`, `text`, `selector`, `position`, `type`
 
 ## [Peripheral.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/PeripheralList.js)
-_Template to List an Individual Peripheral_
-* _Related Files:_ Dashboard.js, FinalCompPeripheralList.js, [`constants/Constants.js`](https://github.com/pioneers/daemon/blob/develop/dawn/js/constants/Constants.js), [`/peripherals`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Ccomponents%5Cperipherals)
+_Get an Individual Peripheral DOM_
+* _Related Files:_ `Dashboard.js`, `FinalCompPeripheralList.js`, [`constants/Constants.js`](https://github.com/pioneers/daemon/blob/develop/dawn/js/constants/Constants.js), [`/peripherals`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Ccomponents%5Cperipherals)
 * Hash `typesToComponents` contains `MOTOR_SCALAR`, `SENSOR_BOOLEAN`, `SENSOR_SCALAR` keys
 * ReactClass `Peripheral`
-  * Hash `propTypes`
-    * Require `peripheralType` to always have String type
+  * Hash `propTypes` requires String `peripheralType`
   * `determinePeripheralComponent()`
     * Returns the DOM template to show specific type of component
   * `render()`
@@ -74,7 +126,7 @@ _Template to List an Individual Peripheral_
 * See [1-2](#docs)
 
 ## [PeripheralList.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/PeripheralList.js)
-_Template to List All Peripherals_
+_Display All Peripherals_
 * _Related Files:_ [`components/Dashboard.js`](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/Dashboard.js), [`components/FinalCompPeripheralList.js`](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/FinalCompPeripheralList.js)
 * ReactClass `PeripheralList`
   * `getDefaultProps`
@@ -90,3 +142,5 @@ _Template to List All Peripherals_
 4. [React Component Specs and Lifecycle](https://facebook.github.io/react/docs/component-specs.html)
 5. [lodash Documentation](https://lodash.com/docs)
 6. [Numeral.js](http://numeraljs.com/)
+7. [Mousetrap](https://craig.is/killing/mice)
+8. [brace examples](https://github.com/thlorenz/brace/tree/master/example)

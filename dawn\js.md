@@ -1,7 +1,7 @@
-## index.js
+## [index.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/index.js)
 _Update Actual HTML through React_
-* _Related Files:_ `components/App.js`, `static/index.html`
-* Replaces dummy 'content' div with templates compiled by App.js
+* _Related Files:_ [`components/App.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Ccomponents#appjs), [`static/index.html`](https://github.com/pioneers/daemon/wiki/dawn%5Cstatic#indexhtml)
+* Replaces dummy 'content' div with templates compiled by `App.js`
 * See [1](#docs)
 
 ## Docs

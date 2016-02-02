@@ -1,3 +1,48 @@
+## [App.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/App.js)
+_Displaying Dawn_
+* _Related Files:_ [`js/index.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs#indexjs)
+* ReactClass "Dawn" (`displayName`)
+  * `getInitialState()` sets default parameters for Arrays `steps` and `consoleData`, Bools `isRunningCode` and `connectionStatus`, and Number `batteryLevel`
+  * `componentDidMount()`
+    * Import steps for React-Joyride
+    * Add listener to `updateRobotInfo()`
+  * `componentWillUnmount()`
+    * Remove listener to `updateRobotInfo()`
+  * `updateRobotInfo()`
+    * Get new values from `RobotInfoStore`
+  * `addSteps(steps)`
+    * Either adds the new step or returns `false`
+  * `addTooltip(data)` and `startTour()` are self-explanatory
+  * `completeCallback(steps, skipped)`
+    * Stops the tour and prevents it from starting automatically
+  * `render()`
+    * DOM to incorporate all the other DOMs (`DNav`, `Joyride`, `Dashboard`)
+* See [1-4, 9](#docs)
+
+## [ConsoleOutput.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/DNav.js)
+_Displaying Console Output_
+* _Related Files:_ `Editor.js`
+* ReactClass `ConsoleOutput`
+  * `render()`
+    * DOM to create a collapsible/hide-able console screen
+* See [1-5](#docs)
+
+## [DNav.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/DNav.js)
+_Displaying the Navigation Bar_
+* _Related Files:_ `App.js`
+* ReactClass "DNav" (`displayName`)
+  * `render()`
+    * DOM to specify how to display navigation bar at top of the page
+* See [1-4](#docs)
+
+## [Dashboard.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/Dashboard.js)
+_Displaying the Editor, Gamepads, and Peripherals Together_
+* _Related Files:_ `App.js`, `Editor.js`, `FinalCompPeripheralList.js`, `Gamepads.js`, `Peripheral.js`, `PeripheralList.js`, [`actions/RobotActions.js`](https://github.com/pioneers/daemon/wiki/dawn%5Cjs%5Cactions#robotactionsjs)
+* ReactClass "Dashboard" (`displayName`)
+  * `render()`
+    * DOM to specify how to display grid of Gamepads, Editor, and Peripheral data
+* See [1-4](#docs)
+
 ## [Editor.js](https://github.com/pioneers/daemon/blob/develop/dawn/js/components/Editor.js)
 _Display the Editor_
 * _Related Files:_ `ConsoleOutput.js`, `EditorClasses.js`, `EditorToolbar.js`
@@ -144,3 +189,4 @@ _Display All Peripherals_
 6. [Numeral.js](http://numeraljs.com/)
 7. [Mousetrap](https://craig.is/killing/mice)
 8. [brace examples](https://github.com/thlorenz/brace/tree/master/example)
+9. [React-Joyride](https://github.com/gilbarbara/react-joyride)

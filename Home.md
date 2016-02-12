@@ -1,21 +1,25 @@
 # Overview
-## Architecture
-* Dawn is the applications students will see and use when
-  programming and testing their robots. Dawn is divided into two components:
-  - The **server**, which will be running on the robot. Developed with NodeJS.
-  - The frontend **web client** served by the server, which students will
-    see in their web browser. Developed with ReactJS.
 
-* Runtime (formerly griff) is a python based platform for executing student code
-  and controlling the robot hardware.
+## Terminology:
+* **[Electron](https://electron.atom.io)** is a technology that allows us to write cross-platform
+  desktop applications with web technology (HTML/CSS/Javascript).
+* **[Node](https://nodejs.org)** (Nodejs) is an I/O framework that is often used to build web servers.
+  It is used by Electron, but otherwise we don't make that much use of it.
+* **[NPM](https://www.npmjs.com/)** is the Node Package Manager. It is used to install Electron and all of our dependencies.
+* **[ReactJS](https://facebook.github.io/react/)** is the JavaScript library we use to build the  User Interface (UI).
+* **[Flux](https://facebook.github.io/flux/)** is a pattern for building web applications, often used with React apps.
+* **ES6** is the future version of JavaScript, which much of Dawn is written in. The current version is ES5. Because of this, our code has to be compiled (by WebPack) before it works.
 
-## Communication
-The three components in play here are *Dawn server*, the *Dawn client*, and the *Runtime*.
-Here is a list of the communication methods the different components use:
+## File Structure
+In the `dawn/` folder you see:
 
-- Dawn's client and server communicate with each other using HTTP and socket.io.
-- Dawn's server and Runtime communicate via ZeroMQ.
-- Dawn's client and Runtime have no direct way to communicate, but use `ansible`. `ansible` appears as socket.io     
-  to the client and ZMQ to the runtime.
+* `package.json`: The configuration file for NPM. It lists all of our dependencies, so when you run `npm  install` NPM knows what things to install. You usually won't have to edit this directly.
+* `main.js`: The main Electron file. This file creates the main Dawn window, and loads the contents to be displayed.
+* `js/`: This folder contains most of the User Interface code (the react components, the Flux stores and actions, etc.)
+* `static/`: This folder contains static content like our only HTML file (`index.html`), CSS libraries, and images.
+* `webpack.config.js`: The configuration file for Webpack. Webpack is the thing that compiles our code. You probably won't need to change this.
 
-[[images/DawnArchitecture.png]]
+You may also see the following folders, which are **not tracked by git**:
+* `node_modules/`: When you run `npm install`, all the dependencies get put in this folder.
+* `build/`: When webpack compiles our code, it puts the results in this folder.
+   

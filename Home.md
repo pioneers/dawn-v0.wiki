@@ -8,7 +8,8 @@
 * **[NPM](https://www.npmjs.com/)** is the Node Package Manager. It is used to install Electron and all of our dependencies.
 * **[ReactJS](https://facebook.github.io/react/)** is the JavaScript library we use to build the  User Interface (UI).
 * **[Flux](https://facebook.github.io/flux/)** is a pattern for building web applications, often used with React apps.
-* **ES6** is the future version of JavaScript, which much of Dawn is written in. The current version is ES5. Because of this, our code has to be compiled (by WebPack) before it works.
+* **[Webpack]** is a module bundler that bundles up the different pieces of the application before it is run.
+* **ES6** is the future version of JavaScript, which much of Dawn is written in. The current version is ES5. Because of this, our code has to be compiled before it works. When webpack bundles the application, it also uses Babel to compile the code from ES6 to ES5.
 
 ## File Structure
 In the `dawn/` folder you see:
@@ -25,9 +26,9 @@ In the `dawn/` folder you see:
     
 * `static/`: This folder contains static content like our only HTML file (`index.html`), CSS libraries, and images.
 
-* `webpack.config.js`: The configuration file for Webpack. Webpack is the thing that compiles our code. You probably won't need to change this.
+* `webpack.config.js`: The configuration file for Webpack. Webpack is a module bundler, it bundles up all the different pieces of the application (it also uses Babel to compile from ES6 to ES5). You probably won't need to change this.
 
 You may also see the following folders, which are **not tracked by git**:
 * `node_modules/`: When you run `npm install`, all the dependencies get put in this folder.
-* `build/`: When webpack compiles our code, it puts the results in this folder.
+* `build/`: When webpack bundles the code, it puts the results in this folder.
    

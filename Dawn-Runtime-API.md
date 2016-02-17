@@ -1,6 +1,22 @@
 #Dawn-Runtime API
-**WARNING**: All examples below are written for **runtime** (in other words, in Python).
-For Dawn, replace all Python dictionaries with JavaScript objects, and `'msg_type'` with `msgType.`
+
+**WARNING**: This merely describes the format of the objects/dictionaries as they are **received**, which is in Python is always like:
+    
+    { 'msg_type': <STRING>, 'content': <DICTIONARY> }
+
+and in JavaScript is always like:
+
+    { msgType: <STRING>, content: <OBJECT> }
+
+To actually **send** data, you would use the `ansible.send_message` method in Python:
+
+    ansible.send_message(<STRING>, <DICTIONARY>)
+
+or the `Ansible.sendMessage` method in JavaScript:
+
+    Ansible.SendMessage(<STRING>, <OBJECT>);
+
+Additionally, all examples below are written as they would be seen from **runtime** (Python), but the JavaScript representations are very similar.
 
 ## Gamepad Data
 Each entry in the `content` dictionary is a single gamepad, where the key is the gamepad index (0-3).
@@ -37,4 +53,23 @@ not executing student code, while a `'status'` of `1` means the robot is executi
         'content': {
             'status': { 'value': 0 }
         }
+    }
+
+## Alerts
+The runtime can send arbitrary alerts to the UI.
+
+    {
+        'msg_type': 'ADD_ALERT',
+        'content': {
+            'payload': {
+                'heading': 'This is an alert heading!',
+                'message': 'This is an alert message. This should be informative.'
+            }
+    }
+
+## Running Student Code
+
+    {
+        'msg_type': 'execute',
+        'content': { 'code': 'while True:\n print 'test code'\n time.sleep(.05)' }
     }

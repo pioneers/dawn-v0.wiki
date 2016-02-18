@@ -81,13 +81,23 @@ This tells runtime to halt execution of student code.
         'msg_type': 'stop',
     }
 
-##Custom Names
-This creates a mapping between a sensor ID and a custom name.
+##Renaming Sensors
+Assigns a custom name to a sensor.
 
     {
         'msg_type': 'custom_names',
         'content': {
             'id': '3quawfkla23'
             'name': 'LeftColorSensor',
+        }
+    }
+
+##Peripheral Renaming
+    {
+        'msg_type': 'update',
+        'content': {
+            'update': '<ENCODED_BASE64_STRING>',
+            'signature': '<ENCODED_BASE64_STRING>',
+            'filename': 'NewFile',
         }
     }

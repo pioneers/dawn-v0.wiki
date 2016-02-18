@@ -68,14 +68,13 @@ The runtime can send arbitrary alerts to the UI.
     }
 
 ## Running Student Code
-
+This tells runtime to execute the student code.
     {
         'msg_type': 'execute',
         'content': { 'code': 'while True:\n print 'test code'\n time.sleep(.05)' }
     }
 
-
-
+This tells runtime to halt execution of student code.
     {
         'msg_type': 'stop',
     }

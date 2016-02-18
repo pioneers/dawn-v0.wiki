@@ -90,8 +90,7 @@ This tells runtime to halt execution of student code.
 
     {
         'msg_type': 'stop',
-        'content': {
-        }
+        'content': {}
     }
 
 ## Renaming Sensors

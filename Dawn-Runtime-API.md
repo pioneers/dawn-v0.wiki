@@ -73,3 +73,7 @@ The runtime can send arbitrary alerts to the UI.
         'msg_type': 'execute',
         'content': { 'code': 'while True:\n print 'test code'\n time.sleep(.05)' }
     }
+
+{
+        'msg_type': 'stop',
+    }

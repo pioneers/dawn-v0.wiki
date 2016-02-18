@@ -67,14 +67,15 @@ The runtime can send arbitrary alerts to the UI.
             }
     }
 
-## Console Display
+## Console Output
 This causes the console to display a given line.
 
     {
         'msg_type': 'UPDATE_CONSOLE',
-        'console_output': {
-            'value': '',
-        }
+        'content': {
+            'console_output': {
+                'line': 'This is an alert message. This should be informative.'
+            }
     }
 
 ## Running Student Code

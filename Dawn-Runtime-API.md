@@ -67,6 +67,16 @@ The runtime can send arbitrary alerts to the UI.
             }
     }
 
+## Console Display
+This causes the console to display a given line.
+
+    {
+        'msg_type': 'UPDATE_CONSOLE',
+        'console_output': {
+            'value': '',
+        }
+    }
+
 ## Running Student Code
 This tells runtime to execute the student code.
 
@@ -81,7 +91,7 @@ This tells runtime to halt execution of student code.
         'msg_type': 'stop',
     }
 
-##Renaming Sensors
+## Renaming Sensors
 Assigns a custom name to a sensor.
 
     {
@@ -92,7 +102,7 @@ Assigns a custom name to a sensor.
         }
     }
 
-##Peripheral Renaming
+## Peripheral Renaming
     {
         'msg_type': 'update',
         'content': {

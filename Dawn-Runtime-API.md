@@ -74,7 +74,7 @@ This causes the console to display a given line.
         'msg_type': 'UPDATE_CONSOLE',
         'content': {
             'console_output': {
-                'line': 'This is an alert message. This should be informative.'
+                'line': 'This is something printed from the student code.'
             }
     }
 
@@ -90,6 +90,8 @@ This tells runtime to halt execution of student code.
 
     {
         'msg_type': 'stop',
+        'content': {
+        }
     }
 
 ## Renaming Sensors

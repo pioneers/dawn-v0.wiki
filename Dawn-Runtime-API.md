@@ -104,7 +104,8 @@ Assigns a custom name to a sensor.
         }
     }
 
-## Peripheral Renaming
+## Update Functionality
+
     {
         'msg_type': 'update',
         'content': {

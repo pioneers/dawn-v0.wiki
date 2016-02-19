@@ -68,7 +68,7 @@ The runtime can send arbitrary alerts to the UI.
     }
 
 ## Console Output
-This causes the console to display a given line.
+Console output from the execution of student code.
 
     {
         'msg_type': 'UPDATE_CONSOLE',
@@ -111,6 +111,6 @@ Assigns a custom name to a sensor.
         'content': {
             'update': '<ENCODED_BASE64_STRING>',
             'signature': '<ENCODED_BASE64_STRING>',
-            'filename': 'NewFile',
+            'filename': 'myfile.py',
         }
     }

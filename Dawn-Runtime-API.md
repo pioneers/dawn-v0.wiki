@@ -24,9 +24,11 @@ Each entry in the `content` dictionary is a single gamepad, where the key is the
     {
         'msg_type': 'gamepad',
         'content': {
-            0:{'axes': [0,0,0,0], 'buttons': [0,0,0,0,0,0,0,0,0,0,0,0,0,0], 'connected': True, 'mapping': 'standard'}
+            0:{'axes': [0,0,0,0], 'buttons': [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], 'connected': True, 'mapping': 'standard'}
         }
     }
+
+* The `buttons` array has **16** entries, which are all `0` (not pressed) or `1` (pressed).
 
 ## Peripheral Data
 This includes all smartsensors and motor data.

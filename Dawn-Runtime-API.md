@@ -52,7 +52,14 @@ Currently valid values for `'peripheralType'` include: `'SENSOR_SCALAR'`, `'SENS
 * `'peripheralType'`: TeamFlag `'value'`: no value
 * `'peripheralType'`: ServoControl `'value'`: no value
 * `'peripheralType'`: ColorSensor `'value'`: int
+    * the last digit describes subcomponents
+        * 1: red
+        * 2: green
+        * 3: blue
+        * 4: luminosity
+        * 5: hue
 * `'peripheralType'`: MetalDetector `'value'`: int
+    * positive if steel, negative if aluminum
 
 ## Current Robot Status
 This refers to whether or not the robot is currently executing student code. A `'status'` of `0` means the robot is

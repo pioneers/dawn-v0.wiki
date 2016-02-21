@@ -52,7 +52,7 @@ Currently valid values for `'peripheralType'` include: `'SENSOR_SCALAR'`, `'SENS
 * `'peripheralType'`: TeamFlag `'value'`: no value
 * `'peripheralType'`: ServoControl `'value'`: no value
 * `'peripheralType'`: ColorSensor `'value'`: int
-    * the last digit describes subcomponents
+    * the last digit of id describes subcomponents
         * 1: red
         * 2: green
         * 3: blue

@@ -48,12 +48,11 @@ Currently valid values for `'peripheralType'` include: `'SENSOR_SCALAR'`, `'SENS
 * `'peripheralType'`: LimitSwtich `'value'`: 1 for closed, 0 for open 
 * `'peripheralType'`: LineFollower `'value'`: float
 * `'peripheralType'`: Potentiometer `'value'`: float
-* `'peripheralType'`: Encoder `'value'`: integer that measures ticks
-* `'peripheralType'`: BatteryBuzzer `'value'`: voltage
+* `'peripheralType'`: Encoder `'value'`: int that measures ticks
 * `'peripheralType'`: TeamFlag `'value'`: no value
 * `'peripheralType'`: ServoControl `'value'`: no value
-* `'peripheralType'`: ColorSensor `'value'`: integer
-* `'peripheralType'`: MetalDetector `'value'`: integer
+* `'peripheralType'`: ColorSensor `'value'`: int
+* `'peripheralType'`: MetalDetector `'value'`: int
 
 ## Current Robot Status
 This refers to whether or not the robot is currently executing student code. A `'status'` of `0` means the robot is

@@ -122,12 +122,20 @@ Assigns a custom name to a sensor.
     }
 
 ## Update Functionality
+Before the uploading process begins, Dawn sends an empty "pre_update" message:
+
+    {
+        'msg_type': 'pre_update',
+        'content': {}
+    }
+
+Once both the update package and its signature have been uploaded, Dawn will send an "update" message with
+the filepaths of both files **on the robot.**
 
     {
         'msg_type': 'update',
         'content': {
-            'update': '<ENCODED_BASE64_STRING>',
-            'signature': '<ENCODED_BASE64_STRING>',
-            'filename': 'myfile.py',
+            'update_path': <filepath of update file on robot>,
+            'signature_path': <filepath of signature file on robot>
         }
     }

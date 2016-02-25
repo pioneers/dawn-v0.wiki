@@ -17,15 +17,13 @@ In the `dawn/` folder you see:
 * `package.json`: The configuration file for NPM. It lists all of our dependencies, so when you run `npm  install` NPM knows what things to install. You usually won't have to edit this directly.
 * `main.js`: The main Electron file. This file creates the main Dawn window, and loads the contents to be displayed.
 * `js/`: This folder contains most of the User Interface code (the react components, the Flux stores and actions, etc.)
-    * `actions/`: contains the various functions that the user can call on the robot, editor, and gamepad. Also includes 
-    * `components/`: contains all the react components on the User Interface eg: Editor, Dashboard, Peripheral, Gamepad 
-    * `constants/`: maintains "ActionTypes" and "PeripheralTypes" for dispatching data
-    * `dispatcher/`: central hub of data flow between stores and actions
-    * `stores/`: caches data from Editor and Gamepad and data sent by the robot and emits change when data changed
-    * `utils/`: contains Ansible which sends data from the User Interface to runtime (the robot server)
-    
+    * `actions/`: This folder contains the functions used to modify the editor, communicate with the gamepad, handle changes in peripheral data, and send alerts.
+    * `components/`: This folder contains all the react components on the User Interface (e.g.: Editor, Dashboard, etc.) 
+    * `constants/`: This file maintains "ActionTypes" and "PeripheralTypes" for dispatching data.
+    * `dispatcher/`: The AppDispatcher is the central hub of data flow between stores and actions.
+    * `stores/`: The files in this folder cache data from Editor and Gamepad and data sent by the robot.
+    * `utils/`: This folder contains Ansible which sends data from the User Interface to Runtime (the robot server).
 * `static/`: This folder contains static content like our only HTML file (`index.html`), CSS libraries, and images.
-
 * `webpack.config.js`: The configuration file for Webpack. Webpack is a module bundler, it bundles up all the different pieces of the application (it also uses Babel to compile from ES6 to ES5). You probably won't need to change this.
 
 You may also see the following folders, which are **not tracked by git**:

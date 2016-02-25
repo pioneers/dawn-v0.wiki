@@ -110,6 +110,13 @@ This tells runtime to halt execution of student code.
         'content': {}
     }
 
+This tells runtime to save the student code, but not execute it. 
+
+    {
+        'msg_type': 'save',
+        'content': { 'code': 'while True:\n print 'test code'\n time.sleep(.05)' }
+    }
+
 ## Renaming Sensors
 Assigns a custom name to a sensor.
 

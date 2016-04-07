@@ -117,6 +117,10 @@ This tells runtime to save the student code, but not execute it.
         'content': { 'code': 'while True:\n print 'test code'\n time.sleep(.05)' }
     }
 
+    {
+        'msg_type': 'game',
+        'content': { 'enabled': true, 'autonomous':true }
+    }
 ## Renaming Sensors
 Assigns a custom name to a sensor.
 

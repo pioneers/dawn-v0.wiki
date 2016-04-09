@@ -119,7 +119,7 @@ This tells runtime to save the student code, but not execute it.
 
     {
         'msg_type': 'game',
-        'content': { 'enabled': true, 'autonomous':true }
+        'content': { 'enabled': true, 'autonomous':true , 'blue': true}
     }
 ## Renaming Sensors
 Assigns a custom name to a sensor.
